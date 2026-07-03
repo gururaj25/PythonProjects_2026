@@ -1,0 +1,30 @@
+
+# Enhanced AI-Agent Prompt
+
+Create a production-ready Python desktop application that:
+
+1. Scans a selected folder recursively.
+2. Detects all `.log` and `.txt` files.
+3. If more than 200 files of the same extension exist in the folder structure,
+   classify them as potential log/archive files.
+4. Display:
+   - File name
+   - File type
+   - File size
+   - Full file path
+5. Provide a selectable UI with:
+   - Checkbox-like selection
+   - Multi-select delete option
+   - Confirmation popup before deletion
+6. Use a modern Tkinter GUI.
+7. Support large folders efficiently.
+8. Prevent accidental deletion.
+9. Refresh the UI after delete.
+10. Package-friendly for PyInstaller single EXE generation.
+
+Bonus:
+- Add size sorting
+- Add search/filter
+- Export report to CSV
+- Dark mode support
+- Threaded scanning

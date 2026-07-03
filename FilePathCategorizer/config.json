@@ -1,0 +1,8 @@
+{
+    "AUDIO": [".mp3", ".wav", ".aac", ".flac", ".m4a", ".ogg"],
+    "VIDEO": [".mp4", ".avi", ".mkv", ".mov", ".wmv", ".webm"],
+    "DOCUMENTS": [".txt", ".pdf", ".docx", ".xlsx", ".csv", ".pptx"],
+    "IMAGES": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"],
+    "CODE": [".py", ".js", ".html", ".css", ".cpp", ".java", ".json"],
+    "ARCHIVES": [".zip", ".rar", ".7z", ".tar"]
+}
