@@ -1,0 +1,18 @@
+{
+  "_help": "Edit the lists below, save, then restart/rescan. Extensions need a leading dot. Folder and file names are matched case-insensitively.",
+  "last_source": "C:\\Projects\\Gururaj\\python\\CodeDownloader\\Latest\\Source_Orginal\\Phase3\\src",
+  "last_output": "C:\\Projects\\Gururaj\\python\\CodeDownloader\\Latest\\Output",
+  "options": {
+    "include_generated": true,
+    "include_config": true,
+    "skip_build_folders": true,
+    "all_text": false,
+    "use_gitignore": false,
+    "secrets": "redact",
+    "combined": false
+  },
+  "extra_extensions": [],
+  "extra_ignore_folders": [],
+  "extra_ignore_files": [],
+  "max_file_mb": 10.0
+}
