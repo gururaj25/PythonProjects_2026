@@ -1,0 +1,11 @@
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\bin\Debug\net8.0\NotesApp.Domain.deps.json
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\bin\Debug\net8.0\NotesApp.Domain.dll
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\bin\Debug\net8.0\NotesApp.Domain.pdb
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\NotesApp.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\NotesApp.Domain.AssemblyInfoInputs.cache
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\NotesApp.Domain.AssemblyInfo.cs
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\NotesApp.Domain.csproj.CoreCompileInputs.cache
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\NotesApp.Domain.dll
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\refint\NotesApp.Domain.dll
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\NotesApp.Domain.pdb
+C:\Projects\BidP\Common\NotesApp\NotesApp\src\NotesApp.Domain\obj\Debug\net8.0\ref\NotesApp.Domain.dll
