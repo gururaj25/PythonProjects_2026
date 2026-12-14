@@ -1,0 +1,33 @@
+@page "{id:int}"
+@model NotesApp.Web.Pages.Notes.DetailsModel
+@{
+    ViewData["Title"] = Model.Note.Title;
+}
+
+<div class="page-header">
+    <h1 class="d-flex align-items-center gap-2">
+        @Model.Note.Title
+        @if (Model.Note.IsPinned) { <span class="badge text-bg-warning">Pinned</span> }
+        @if (Model.Note.IsArchived) { <span class="badge text-bg-secondary">Archived</span> }
+    </h1>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="/Notes/Edit/@Model.Note.Id"><i class="bi bi-pencil me-1"></i> Edit</a>
+        <a class="btn btn-outline-danger" href="/Notes/Delete/@Model.Note.Id"><i class="bi bi-trash me-1"></i> Delete</a>
+        <a class="btn btn-outline-secondary" href="/Notes">Back</a>
+    </div>
+</div>
+
+<div class="text-muted small mb-3 d-flex flex-wrap gap-3">
+    <span><i class="bi bi-folder2 me-1"></i> @(Model.Note.CategoryName ?? "Uncategorized")</span>
+    @if (Model.Note.Tags.Count > 0)
+    {
+        <span>
+            <i class="bi bi-tags me-1"></i>
+            @foreach (var tag in Model.Note.Tags) { <span class="tag-badge me-1">@tag</span> }
+        </span>
+    }
+    <span><i class="bi bi-calendar-plus me-1"></i> Created @Model.Note.CreatedDate.ToString("MMM d, yyyy")</span>
+    <span><i class="bi bi-calendar-check me-1"></i> Updated @Model.Note.UpdatedDate.ToString("MMM d, yyyy HH:mm") UTC</span>
+</div>
+
+<div class="note-content">@Model.Note.Content</div>

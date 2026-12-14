@@ -1,0 +1,31 @@
+@page "{id:int}"
+@model NotesApp.Web.Pages.Notes.DeleteModel
+@{
+    ViewData["Title"] = "Delete Note";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h1 class="h4 text-danger"><i class="bi bi-exclamation-triangle me-1"></i> Delete this note?</h1>
+                <p class="text-muted">The note will be moved to the trash (soft delete). This action can be recovered by an administrator from the database.</p>
+                <hr />
+                <h2 class="h5">@Model.Note.Title</h2>
+                <p class="text-muted small mb-1">
+                    Category: @(Model.Note.CategoryName ?? "Uncategorized")
+                    @if (Model.Note.Tags.Count > 0)
+                    {
+                        <span class="ms-2">Tags: @string.Join(", ", Model.Note.Tags)</span>
+                    }
+                </p>
+                <p class="text-muted small">Updated @Model.Note.UpdatedDate.ToString("MMM d, yyyy")</p>
+
+                <form method="post" class="js-confirm" data-confirm="Permanently move '@Model.Note.Title' to the trash?">
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i> Yes, delete</button>
+                    <a href="/Notes/Details/@Model.Note.Id" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

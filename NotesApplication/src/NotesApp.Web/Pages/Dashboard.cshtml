@@ -1,0 +1,89 @@
+@page
+@model NotesApp.Web.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h1>Welcome, @Model.DisplayName</h1>
+    <a class="btn btn-primary" href="/Notes/Create"><i class="bi bi-plus-lg me-1"></i> New Note</a>
+</div>
+
+<form method="get" action="/Notes" class="row g-2 mb-4" role="search">
+    <div class="col-md-8 col-lg-6">
+        <label class="visually-hidden" for="q">Search notes</label>
+        <input id="q" name="search" class="form-control form-control-lg" placeholder="Search your notes…" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary btn-lg"><i class="bi bi-search me-1"></i> Search</button>
+    </div>
+</form>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4">
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-value">@Model.NoteCount</div>
+            <div class="stat-label">Total Notes</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-value">@Model.CategoryCount</div>
+            <div class="stat-label">Categories</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-value">@Model.TagCount</div>
+            <div class="stat-label">Tags</div>
+        </div></div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Recent Notes</h2>
+@if (Model.RecentNotes.Count == 0)
+{
+    <div class="card"><div class="card-body empty-state">
+        <i class="bi bi-journal-plus"></i>
+        <p class="mb-3">You haven't created any notes yet.</p>
+        <a class="btn btn-primary" href="/Notes/Create"><i class="bi bi-plus-lg me-1"></i> Create your first note</a>
+    </div></div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var note in Model.RecentNotes)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card note-card"><div class="card-body">
+                    <h3 class="card-title h6">
+                        @if (note.IsPinned) { <i class="bi bi-pin-angle-fill text-warning me-1" title="Pinned"></i> }
+                        <a href="/Notes/Details/@note.Id">@note.Title</a>
+                    </h3>
+                    <p class="card-text small text-truncate text-muted mb-2">@note.Snippet</p>
+                    <div class="d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-folder2 me-1"></i>@(note.CategoryName ?? "Uncategorized")</span>
+                        <span title="@note.UpdatedDate.ToString("g")">Updated @NoteDate(note.UpdatedDate)</span>
+                    </div>
+                </div></div>
+            </div>
+        }
+    </div>
+    <div class="mt-3"><a href="/Notes" class="btn btn-link px-0">View all notes <i class="bi bi-arrow-right"></i></a></div>
+}
+
+@functions {
+    static string NoteDate(DateTime d)
+    {
+        var now = DateTime.UtcNow;
+        return (now - d) switch
+        {
+            var t when t.TotalMinutes < 1 => "just now",
+            var t when t.TotalHours < 1 => $"{(int)t.TotalMinutes} min ago",
+            var t when t.TotalDays < 1 => $"{(int)t.TotalHours} hr ago",
+            var t when t.TotalDays < 2 => "yesterday",
+            var t when t.TotalDays < 7 => $"{(int)t.TotalDays} days ago",
+            _ => d.ToString("MMM d")
+        };
+    }
+}

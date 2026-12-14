@@ -1,0 +1,59 @@
+@page
+@model NotesApp.Web.Pages.Tags.IndexModel
+@{
+    ViewData["Title"] = "Tags";
+}
+
+<div class="page-header"><h1>Tags</h1></div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <form method="post" class="card card-body">
+            <h2 class="h6 mb-3">New Tag</h2>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Input.Name" class="form-label"></label>
+                <input asp-for="Input.Name" class="form-control" placeholder="e.g. bhakti" />
+                <span asp-validation-for="Input.Name" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Tag</button>
+        </form>
+    </div>
+    <div class="col-lg-8">
+        @if (Model.Tags.Count == 0)
+        {
+            <div class="card"><div class="card-body empty-state">
+                <i class="bi bi-tags"></i><p class="mb-0">No tags yet — add tags when editing a note, or create one here.</p>
+            </div></div>
+        }
+        else
+        {
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Name</th><th class="text-center">Notes</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var t in Model.Tags)
+                            {
+                                <tr>
+                                    <td><span class="tag-badge">@t.Name</span></td>
+                                    <td class="text-center"><span class="badge rounded-pill text-bg-light border">@t.NoteCount</span></td>
+                                    <td class="text-end">
+                                        <form method="post" asp-page-handler="Delete" asp-route-id="@t.Id" class="d-inline js-confirm"
+                                              data-confirm="Delete tag '@t.Name'? It will be removed from all notes.">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i><span class="visually-hidden">Delete</span></button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

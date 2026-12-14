@@ -1,0 +1,102 @@
+@page
+@model NotesApp.Web.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="page-header"><h1>User Management</h1></div>
+
+<div class="card card-body mb-4">
+    <h2 class="h6 mb-3">Create user</h2>
+    <form method="post" asp-page-handler="Create" class="row g-2 align-items-end">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+        <div class="col-md-3">
+            <label asp-for="Input.UserName" class="form-label"></label>
+            <input asp-for="Input.UserName" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Input.Email" class="form-label"></label>
+            <input asp-for="Input.Email" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Input.DisplayName" class="form-label"></label>
+            <input asp-for="Input.DisplayName" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+        </div>
+        <div class="col-md-1">
+            <label asp-for="Input.Role" class="form-label"></label>
+            <select asp-for="Input.Role" asp-items="Model.RoleOptions" class="form-select"></select>
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-plus-lg"></i><span class="visually-hidden">Create</span></button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Username</th><th>Email</th><th>Display Name</th><th>Role</th>
+                    <th class="text-center">Notes</th><th>Status</th><th>Created</th><th>Last Login</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model.Users)
+                {
+                    <tr class="@(!u.IsActive ? "table-secondary" : "")">
+                        <td class="fw-semibold">@u.UserName</td>
+                        <td class="small">@u.Email</td>
+                        <td class="small">@u.DisplayName</td>
+                        <td>
+                            <form method="post" asp-page-handler="ChangeRole" asp-route-userId="@u.Id" class="d-flex gap-1">
+                                <select name="role" class="form-select form-select-sm" style="width:auto">
+                                    @foreach (var r in AdminService.AssignableRoles)
+                                    {
+                                        <option value="@r" selected="@(u.Roles.Contains(r) ? "selected" : null)">@r</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary" title="Apply role"><i class="bi bi-check2"></i></button>
+                            </form>
+                        </td>
+                        <td class="text-center">@u.NoteCount</td>
+                        <td>
+                            @if (u.IsActive)
+                            {
+                                <span class="badge text-bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">Inactive</span>
+                            }
+                        </td>
+                        <td class="small text-nowrap">@u.CreatedDate.ToString("yyyy-MM-dd")</td>
+                        <td class="small text-nowrap">@(u.LastLoginDate?.ToString("yyyy-MM-dd") ?? "—")</td>
+                        <td class="text-end">
+                            <form method="post" asp-page-handler="ToggleActive" asp-route-userId="@u.Id"
+                                  class="js-confirm d-inline" data-user="@u.Id" data-username="@u.UserName"
+                                  data-confirm="@(u.IsActive ? $"Deactivate {u.UserName}? They will not be able to log in." : $"Activate {u.UserName}?")">
+                                @if (u.IsActive)
+                                {
+                                    <button type="submit" class="btn btn-sm btn-outline-warning">Deactivate</button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Activate</button>
+                                }
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

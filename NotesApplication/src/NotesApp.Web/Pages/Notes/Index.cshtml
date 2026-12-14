@@ -1,0 +1,121 @@
+@page
+@model NotesApp.Web.Pages.Notes.IndexModel
+@{
+    ViewData["Title"] = "My Notes";
+}
+
+<div class="page-header">
+    <h1>My Notes</h1>
+    <a class="btn btn-primary" href="/Notes/Create"><i class="bi bi-plus-lg me-1"></i> New Note</a>
+</div>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="search">Search</label>
+            <input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Title, content, category, or tag…" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="categoryId">Category</label>
+            <select id="categoryId" name="categoryId" asp-items="Model.CategoryOptions" class="form-select">
+                <option value="">All categories</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="tagId">Tag</label>
+            <select id="tagId" name="tagId" asp-items="Model.TagOptions" class="form-select">
+                <option value="">All tags</option>
+            </select>
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i><span class="visually-hidden">Search</span></button>
+        </div>
+    </div>
+    <div class="form-check mt-2">
+        <input class="form-check-input" type="checkbox" id="includeArchived" name="includeArchived" value="true" @(Model.IncludeArchived ? "checked" : null) />
+        <label class="form-check-label small" for="includeArchived">Show archived notes</label>
+    </div>
+    <input type="hidden" name="sort" value="@Model.Sort" />
+</form>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <div class="text-muted small">@Model.Result.TotalCount note(s)</div>
+    <div class="dropdown">
+        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            Sort: @(Model.Sort switch { "created" => "Recently created", "oldest" => "Oldest updated", "title" => "Title A–Z", _ => "Recently updated" })
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="@Model.SortLink("updated")">Recently updated</a></li>
+            <li><a class="dropdown-item" href="@Model.SortLink("created")">Recently created</a></li>
+            <li><a class="dropdown-item" href="@Model.SortLink("oldest")">Oldest updated</a></li>
+            <li><a class="dropdown-item" href="@Model.SortLink("title")">Title A–Z</a></li>
+        </ul>
+    </div>
+</div>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <div class="card"><div class="card-body empty-state">
+        <i class="bi bi-search"></i>
+        <p class="mb-3">No notes found@(string.IsNullOrWhiteSpace(Model.Search) && Model.CategoryId is null && Model.TagId is null && !Model.IncludeArchived ? " — create your first note!" : " for this filter.")</p>
+        <a class="btn btn-primary" href="/Notes/Create"><i class="bi bi-plus-lg me-1"></i> New Note</a>
+    </div></div>
+}
+else
+{
+    <div class="card mb-3">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Tags</th>
+                        <th class="text-nowrap">Updated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var note in Model.Result.Items)
+                    {
+                        <tr>
+                            <td>
+                                @if (note.IsPinned) { <i class="bi bi-pin-angle-fill text-warning me-1" title="Pinned"></i> }
+                                @if (note.IsArchived) { <span class="badge text-bg-secondary me-1">Archived</span> }
+                                <a href="/Notes/Details/@note.Id" class="fw-semibold text-decoration-none">@note.Title</a>
+                                <div class="small text-muted text-truncate" style="max-width:26rem">@note.Snippet</div>
+                            </td>
+                            <td class="text-nowrap">@(note.CategoryName ?? "—")</td>
+                            <td>
+                                @for (var i = 0; i < note.Tags.Count; i++)
+                                {
+                                    <a class="tag-badge me-1" href="/Notes?tagId=@note.TagIds![i]">@note.Tags[i]</a>
+                                }
+                            </td>
+                            <td class="text-nowrap small text-muted" title="@note.UpdatedDate.ToString("g")">@note.UpdatedDate.ToString("MMM d, yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (Model.Result.TotalPages > 1)
+    {
+        <nav aria-label="Notes pages">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(!Model.Result.HasPrevious ? "disabled" : "")">
+                    <a class="page-link" href="@Model.PageLink(Model.Result.Page - 1)" aria-label="Previous"><span aria-hidden="true">&laquo;</span></a>
+                </li>
+                @for (var p = 1; p <= Model.Result.TotalPages; p++)
+                {
+                    <li class="page-item @(p == Model.Result.Page ? "active" : "")">
+                        <a class="page-link" href="@Model.PageLink(p)">@p</a>
+                    </li>
+                }
+                <li class="page-item @(!Model.Result.HasNext ? "disabled" : "")">
+                    <a class="page-link" href="@Model.PageLink(Model.Result.Page + 1)" aria-label="Next"><span aria-hidden="true">&raquo;</span></a>
+                </li>
+            </ul>
+        </nav>
+    }
+}

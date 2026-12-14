@@ -1,0 +1,59 @@
+@page
+@model NotesApp.Web.Pages.Notes.TrashModel
+@{
+    ViewData["Title"] = "Trash";
+}
+
+<div class="page-header">
+    <h1>Trash</h1>
+    <a class="btn btn-outline-secondary" href="/Notes"><i class="bi bi-arrow-left me-1"></i> Back to notes</a>
+</div>
+
+<p class="text-muted small">Deleted notes stay here until you restore them or delete them forever. Only you can see your trash.</p>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="card"><div class="card-body empty-state">
+        <i class="bi bi-trash3"></i>
+        <p class="mb-0">Trash is empty.</p>
+    </div></div>
+}
+else
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th class="text-nowrap">Deleted</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var note in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@note.Title</div>
+                                <div class="small text-muted text-truncate" style="max-width:26rem">@note.Content</div>
+                            </td>
+                            <td class="text-nowrap">@(note.CategoryName ?? "—")</td>
+                            <td class="text-nowrap small text-muted" title="@note.DeletedDate?.ToString("g") UTC">@(note.DeletedDate?.ToString("MMM d, yyyy") ?? "—")</td>
+                            <td class="text-end text-nowrap">
+                                <form method="post" asp-page-handler="Restore" asp-route-id="@note.Id" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-arrow-counterclockwise me-1"></i> Restore</button>
+                                </form>
+                                <form method="post" asp-page-handler="Purge" asp-route-id="@note.Id" class="d-inline js-confirm"
+                                      data-confirm="Permanently delete '@note.Title'? This cannot be undone.">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3 me-1"></i> Delete forever</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

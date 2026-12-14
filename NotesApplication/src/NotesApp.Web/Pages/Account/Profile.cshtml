@@ -1,0 +1,57 @@
+@page
+@model NotesApp.Web.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="page-header"><h1>Profile</h1></div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card card-body">
+            <h2 class="h6 mb-3">Account information</h2>
+            <dl class="row small mb-3">
+                <dt class="col-sm-4">Username</dt><dd class="col-sm-8">@Model.CurrentUser.UserName</dd>
+                <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.CurrentUser.Email</dd>
+                <dt class="col-sm-4">Member since</dt><dd class="col-sm-8">@Model.CurrentUser.CreatedDate.ToString("MMM d, yyyy")</dd>
+                <dt class="col-sm-4">Last login</dt><dd class="col-sm-8">@(Model.CurrentUser.LastLoginDate?.ToString("g") ?? "—")</dd>
+            </dl>
+
+            <form method="post" asp-page-handler="Profile">
+                <div class="mb-3">
+                    <label asp-for="DisplayName" class="form-label"></label>
+                    <input asp-for="DisplayName" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save profile</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card card-body">
+            <h2 class="h6 mb-3">Change password</h2>
+            <form method="post" asp-page-handler="Password">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+                <div class="mb-3">
+                    <label asp-for="PasswordInput.CurrentPassword" class="form-label"></label>
+                    <input asp-for="PasswordInput.CurrentPassword" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="PasswordInput.CurrentPassword" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PasswordInput.NewPassword" class="form-label"></label>
+                    <input asp-for="PasswordInput.NewPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="PasswordInput.NewPassword" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PasswordInput.ConfirmPassword" class="form-label"></label>
+                    <input asp-for="PasswordInput.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="PasswordInput.ConfirmPassword" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Change password</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,30 @@
+@{
+    var current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string Active(string prefix) => current.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var inTrash = current.StartsWith("/Notes/Trash", StringComparison.OrdinalIgnoreCase);
+}
+<div class="sidebar-brand d-none d-lg-block">
+    <i class="bi bi-journal-bookmark-fill me-2"></i> NotesApp
+</div>
+<nav class="sidebar-nav flex-grow-1">
+    <a class="sidebar-link @Active("/Dashboard")" href="/Dashboard"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    <a class="sidebar-link @(inTrash ? "" : Active("/Notes"))" href="/Notes"><i class="bi bi-journal-text me-2"></i> My Notes</a>
+    <a class="sidebar-link @Active("/Categories")" href="/Categories"><i class="bi bi-folder2 me-2"></i> Categories</a>
+    <a class="sidebar-link @Active("/Tags")" href="/Tags"><i class="bi bi-tags me-2"></i> Tags</a>
+    <a class="sidebar-link @Active("/Notes/Trash")" href="/Notes/Trash"><i class="bi bi-trash3 me-2"></i> Trash</a>
+    <a class="sidebar-link @Active("/Account/Profile")" href="/Account/Profile"><i class="bi bi-person-circle me-2"></i> Profile</a>
+    @if (User.IsInRole("Administrator"))
+    {
+        <div class="sidebar-heading">Administration</div>
+        <a class="sidebar-link @Active("/Admin")" href="/Admin"><i class="bi bi-shield-lock me-2"></i> Admin</a>
+    }
+</nav>
+<div class="sidebar-user border-top">
+    <div class="small text-truncate mb-2">
+        <i class="bi bi-person me-1"></i> @(User.Identity?.Name ?? "User")
+    </div>
+    <form method="post" action="/Account/Logout">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-sm btn-outline-light w-100"><i class="bi bi-box-arrow-right me-1"></i> Log out</button>
+    </form>
+</div>

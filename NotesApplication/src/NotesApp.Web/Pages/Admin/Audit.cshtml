@@ -1,0 +1,58 @@
+@page
+@model NotesApp.Web.Pages.Admin.AuditModel
+@{
+    ViewData["Title"] = "Audit log";
+}
+
+<div class="page-header">
+    <h1><i class="bi bi-clipboard-data me-1"></i> Audit log</h1>
+    <a class="btn btn-outline-secondary" href="/Admin">Back</a>
+</div>
+
+<p class="text-muted small">Security and data events (who, what, when, from where). Note content is never recorded.</p>
+
+@if (Model.Result.Items.Count == 0)
+{
+    <div class="card"><div class="card-body empty-state"><i class="bi bi-clipboard-data"></i><p class="mb-0">No audit entries yet.</p></div></div>
+}
+else
+{
+    <div class="card mb-3">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead>
+                    <tr><th class="text-nowrap">Time (UTC)</th><th>Action</th><th>User</th><th>Entity</th><th>IP</th><th>Result</th><th>Detail</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Result.Items)
+                    {
+                        <tr>
+                            <td class="text-nowrap small">@a.TimestampUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td class="text-nowrap">@a.Action</td>
+                            <td class="small text-truncate" style="max-width:9rem" title="@a.UserId">@(a.UserId ?? "—")</td>
+                            <td class="small text-nowrap">@(a.EntityType is null ? "—" : $"{a.EntityType} {a.EntityId}")</td>
+                            <td class="small text-nowrap">@(a.IpAddress ?? "—")</td>
+                            <td>@if (a.Success) { <span class="badge text-bg-success">OK</span> } else { <span class="badge text-bg-danger">Failed</span> }</td>
+                            <td class="small text-muted">@a.Detail</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (Model.Result.TotalPages > 1)
+    {
+        <nav aria-label="Audit pages">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(!Model.Result.HasPrevious ? "disabled" : "")">
+                    <a class="page-link" href="/Admin/Audit?pageNumber=@(Model.Result.Page - 1)" aria-label="Previous"><span aria-hidden="true">&laquo;</span></a>
+                </li>
+                <li class="page-item disabled"><span class="page-link">Page @Model.Result.Page of @Model.Result.TotalPages</span></li>
+                <li class="page-item @(!Model.Result.HasNext ? "disabled" : "")">
+                    <a class="page-link" href="/Admin/Audit?pageNumber=@(Model.Result.Page + 1)" aria-label="Next"><span aria-hidden="true">&raquo;</span></a>
+                </li>
+            </ul>
+        </nav>
+    }
+}

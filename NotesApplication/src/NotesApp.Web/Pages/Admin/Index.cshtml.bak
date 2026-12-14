@@ -1,0 +1,57 @@
+@page
+@model NotesApp.Web.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<div class="page-header">
+    <h1><i class="bi bi-shield-lock me-1"></i> Admin Dashboard</h1>
+    <a class="btn btn-outline-primary" href="/Admin/Users"><i class="bi bi-people me-1"></i> Manage users</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-value">@Model.Stats.TotalUsers</div><div class="stat-label">Total Users</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-value text-success">@Model.Stats.ActiveUsers</div><div class="stat-label">Active</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-value text-secondary">@Model.Stats.InactiveUsers</div><div class="stat-label">Inactive</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-value">@Model.Stats.TotalNotes</div><div class="stat-label">Total Notes</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card card-body">
+            <h2 class="h6">Content</h2>
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between"><span>Categories</span><strong>@Model.Stats.TotalCategories</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Tags</span><strong>@Model.Stats.TotalTags</strong></li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body">
+            <h2 class="h6">Roles</h2>
+            <ul class="list-group list-group-flush small">
+                @foreach (var role in Model.Stats.Roles)
+                {
+                    <li class="list-group-item"><i class="bi bi-person-badge me-1"></i> @role</li>
+                }
+            </ul>
+            <div class="form-text mt-2">Note content stays private — admins manage accounts, not personal notes.</div>
+        </div>
+    </div>
+</div>
